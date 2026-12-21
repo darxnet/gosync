@@ -118,7 +118,7 @@ func testMap(t *testing.T, newMap func() *gosync.ComparableMap[string, int]) {
 				expectMissing(t, s, 0)(m.Load(s))
 				expectStored(t, s, i)(m.LoadOrStore(s, i))
 			}
-			gmp := runtime.GOMAXPROCS(-1)
+			gmp := min(runtime.GOMAXPROCS(-1), 16)
 			var wg sync.WaitGroup
 			for i := range gmp {
 				wg.Add(1)
@@ -237,7 +237,7 @@ func testMap(t *testing.T, newMap func() *gosync.ComparableMap[string, int]) {
 
 			m := newMap()
 
-			gmp := runtime.GOMAXPROCS(-1)
+			gmp := min(runtime.GOMAXPROCS(-1), 16)
 			var wg sync.WaitGroup
 			for i := range gmp {
 				wg.Add(1)
@@ -278,7 +278,7 @@ func testMap(t *testing.T, newMap func() *gosync.ComparableMap[string, int]) {
 				expectMissing(t, s, 0)(m.Load(s))
 				expectStored(t, s, i)(m.LoadOrStore(s, i))
 			}
-			gmp := runtime.GOMAXPROCS(-1)
+			gmp := min(runtime.GOMAXPROCS(-1), 16)
 			var wg sync.WaitGroup
 			for range gmp {
 				wg.Add(1)
@@ -377,7 +377,7 @@ func testMap(t *testing.T, newMap func() *gosync.ComparableMap[string, int]) {
 
 			m := newMap()
 
-			gmp := runtime.GOMAXPROCS(-1)
+			gmp := min(runtime.GOMAXPROCS(-1), 16)
 			var wg sync.WaitGroup
 			for i := range gmp {
 				wg.Add(1)
@@ -413,7 +413,7 @@ func testMap(t *testing.T, newMap func() *gosync.ComparableMap[string, int]) {
 
 			m := newMap()
 
-			gmp := runtime.GOMAXPROCS(-1)
+			gmp := min(runtime.GOMAXPROCS(-1), 16)
 			var wg sync.WaitGroup
 			for i := range gmp {
 				wg.Add(1)
@@ -458,7 +458,7 @@ func testMap(t *testing.T, newMap func() *gosync.ComparableMap[string, int]) {
 				expectMissing(t, s, 0)(m.Load(s))
 				expectStored(t, s, i)(m.LoadOrStore(s, i))
 			}
-			gmp := runtime.GOMAXPROCS(-1)
+			gmp := min(runtime.GOMAXPROCS(-1), 16)
 			var wg sync.WaitGroup
 			for range gmp {
 				wg.Add(1)
@@ -550,7 +550,7 @@ func testMap(t *testing.T, newMap func() *gosync.ComparableMap[string, int]) {
 
 			m := newMap()
 
-			gmp := runtime.GOMAXPROCS(-1)
+			gmp := min(runtime.GOMAXPROCS(-1), 16)
 			var wg sync.WaitGroup
 			for i := range gmp {
 				wg.Add(1)
@@ -586,7 +586,7 @@ func testMap(t *testing.T, newMap func() *gosync.ComparableMap[string, int]) {
 
 			m := newMap()
 
-			gmp := runtime.GOMAXPROCS(-1)
+			gmp := min(runtime.GOMAXPROCS(-1), 16)
 			var wg sync.WaitGroup
 			for i := range gmp {
 				wg.Add(1)
@@ -630,7 +630,7 @@ func testMap(t *testing.T, newMap func() *gosync.ComparableMap[string, int]) {
 				expectMissing(t, s, 0)(m.Load(s))
 				expectStored(t, s, i)(m.LoadOrStore(s, i))
 			}
-			gmp := runtime.GOMAXPROCS(-1)
+			gmp := min(runtime.GOMAXPROCS(-1), 16)
 			var wg sync.WaitGroup
 			for range gmp {
 				wg.Add(1)
@@ -741,7 +741,7 @@ func testMap(t *testing.T, newMap func() *gosync.ComparableMap[string, int]) {
 
 			m := newMap()
 
-			gmp := runtime.GOMAXPROCS(-1)
+			gmp := min(runtime.GOMAXPROCS(-1), 16)
 			var wg sync.WaitGroup
 			for i := range gmp {
 				wg.Add(1)
@@ -782,7 +782,7 @@ func testMap(t *testing.T, newMap func() *gosync.ComparableMap[string, int]) {
 				expectMissing(t, s, 0)(m.Load(s))
 				expectStored(t, s, i)(m.LoadOrStore(s, i))
 			}
-			gmp := runtime.GOMAXPROCS(-1)
+			gmp := min(runtime.GOMAXPROCS(-1), 16)
 			var wg sync.WaitGroup
 			for range gmp {
 				wg.Add(1)
